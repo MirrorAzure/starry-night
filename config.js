@@ -68,33 +68,13 @@ window.STARRY_CONFIG = {
     isDemo: false
 },
 {
-    name: 'THBun',
+    name: 'avD_qq',
     role: 'Игрок',
     view: 'head',
     description: '',
     isDemo: false
 },
-{
-    name: 'Ksemsha',
-    role: 'Игрок',
-    view: 'head',
-    description: '',
-    isDemo: false
-},
-{
-    name: 'Limon8546',
-    role: 'Игрок',
-    view: 'head',
-    description: '',
-    isDemo: false
-},
-{
-    name: 'DraggyFrog',
-    role: 'Игрок',
-    view: 'head',
-    description: '',
-    isDemo: false
-},
+
 {
     name: 'BlackTheDragon',
     role: 'Игрок',
@@ -102,55 +82,31 @@ window.STARRY_CONFIG = {
     description: '',
     isDemo: false
 },
+
 {
-    name: 'Dilk0',
+    name: 'BreadOrCat',
     role: 'Игрок',
     view: 'head',
     description: '',
     isDemo: false
 },
+
 {
-    name: 'TLAkER268',
+    name: 'Chester_Makelton',
     role: 'Игрок',
     view: 'head',
     description: '',
     isDemo: false
 },
+
 {
-    name: 'Ruslan_cursed',
+    name: 'COOKIEpon',
     role: 'Игрок',
     view: 'head',
     description: '',
     isDemo: false
 },
-{
-    name: 'ElzevirT',
-    role: 'Игрок',
-    view: 'head',
-    description: '',
-    isDemo: false
-},
-{
-    name: 'kimtsuntsun',
-    role: 'Игрок',
-    view: 'head',
-    description: '',
-    isDemo: false
-},
-{
-    name: 'ShamanSay',
-    role: 'Игрок',
-    view: 'head',
-    description: '',
-    isDemo: false
-},
-{
-    name: 'LarInfernal',
-    role: 'Игрок',
-    view: 'head',
-    description: '',
-    isDemo: false
-},
+
 {
     name: 'CrimsonSCycles',
     role: 'Игрок',
@@ -158,13 +114,31 @@ window.STARRY_CONFIG = {
     description: '',
     isDemo: false
 },
+
 {
-    name: 'xbot_random',
+    name: 'decemder',
     role: 'Игрок',
     view: 'head',
     description: '',
     isDemo: false
 },
+
+{
+    name: 'Dilk0',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'DraggyFrog',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
 {
     name: 'Dusechka',
     role: 'Игрок',
@@ -172,13 +146,175 @@ window.STARRY_CONFIG = {
     description: '',
     isDemo: false
 },
+
 {
-    name: 'avD_qq',
+    name: 'ElzevirT',
     role: 'Игрок',
     view: 'head',
     description: '',
     isDemo: false
 },
+
+{
+    name: 'FLOP_KOT990',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'Fullmetal_Tea',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'Hudkar0',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'kimtsuntsun',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'KOBPOLIN',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'Ksemsha',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'LarInfernal',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'limon8564',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'pro1000bobr1k',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'Raren_of',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'Reini_Cat',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'Ruslan_cursed',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'ShamanSay',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'T_RICARDO',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'Term1m_3X0',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'THBun',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'TLAkER268',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'uzanPx',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'xbot_random',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'XoTFinals',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
 {
     name: 'Xoziain',
     role: 'Игрок',
@@ -186,13 +322,7 @@ window.STARRY_CONFIG = {
     description: '',
     isDemo: false
 },
-{
-    name: 'uzanpx',
-    role: 'Игрок',
-    view: 'head',
-    description: '',
-    isDemo: false
-},
+
 {
     name: 'Zavergan',
     role: 'Игрок',
