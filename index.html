@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10141d"><meta name="description" content="Starry Night — твоя история под звёздным небом Minecraft."><title>Starry Night — Minecraft сервер</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=season-1"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10141d"><meta name="description" content="Starry Night — твоя история под звёздным небом Minecraft."><title>Starry Night — Minecraft сервер</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=season-1"><link rel="stylesheet" href="archive.css"></head>
 <body>
 <header class="header"><a class="brand" href="#" aria-label="Starry Night — главная"><span class="brand-star">✦</span> STARRY NIGHT</a><a class="header-link" href="#explore">Открой свой мир <span>↗</span></a></header>
 <main>
@@ -8,7 +8,8 @@
 <section class="world" id="explore"><div class="tabs" role="tablist" aria-label="Информация о сервере">
 <button id="tab-about" role="tab" aria-selected="true" aria-controls="about" tabindex="0"><span>01</span> О сервере</button>
 <button id="tab-access" role="tab" aria-selected="false" aria-controls="access" tabindex="-1"><span>02</span> Проходка</button>
-<button id="tab-rules" role="tab" aria-selected="false" aria-controls="rules" tabindex="-1"><span>03</span> Правила сервера</button></div>
+<button id="tab-seasons" role="tab" aria-selected="false" aria-controls="seasons" tabindex="-1"><span>03</span> Сезоны</button>
+<button id="tab-rules" role="tab" aria-selected="false" aria-controls="rules" tabindex="-1"><span>04</span> Правила сервера</button></div>
 <div id="about" class="panel" role="tabpanel" aria-labelledby="tab-about" tabindex="0">
 <p class="eyebrow">ОДИН МИР · БЕСКОНЕЧНАЯ ИСТОРИЯ</p>
 <div class="about-intro"><h2>Starry Night —<br><span>мир, который не имеет конца</span></h2><div class="about-copy"><p>Starry Night — Vanilla+ сервер Minecraft на лицензионной Java Edition с актуальной версией игры, созданный для творчества, исследования и бесконечного выживания без вайпов.</p><p>Сервер развивается сезонами. Между ними проводятся технические работы, оптимизация мира, обновление и разработка новых датапаков.</p></div></div>
@@ -20,6 +21,26 @@
 <div class="access-options"><article><p class="number">СПОСОБ 01</p><h3>100к баллов</h3><p>Вы можете получить проходку на любом канале за баллы, чей автор является доверенным лицом сервера.</p><div id="trusted-channels" class="channel-links"><span class="pending-note">Список каналов появится здесь.</span></div></article>
 <article><p class="number">СПОСОБ 02</p><h3>Приобрести проходку</h3><p>Вы можете купить проходку на каналах-партнёрах.</p><div id="partner-channels" class="channel-links"><span class="pending-note">Каналы-партнёры будут добавлены.</span></div></article>
 <article><p class="number">СПОСОБ 03</p><h3>Получить приглашение</h3><p>Вы можете заполнить форму и получить приглашение. В форме вы можете указать ваши творческие успехи, указать, являетесь ли вы автором контента, и описать ваше отношение к Minecraft. Расскажите о себе!</p><a id="application-link" class="application-link" hidden>Заполнить форму <span aria-hidden="true">↗</span></a><span class="pending-note" id="application-pending">Ссылка на форму скоро появится.</span></article></div></div>
+<section id="seasons" class="panel archive" role="tabpanel" aria-labelledby="tab-seasons" tabindex="0" hidden>
+  <header class="archive-header">
+    <button type="button" class="season-step" data-step="-1" aria-label="Предыдущий сезон">‹</button>
+    <h2 id="archive-title" aria-live="polite"></h2>
+    <button type="button" class="season-step" data-step="1" aria-label="Следующий сезон">›</button>
+  </header>
+  <div id="archive-intro" class="archive-copy"></div>
+  <div class="collection">
+    <div class="display-case">
+      <div class="orbit" role="group" aria-label="Предметы сезона"></div>
+      <button class="chosen" type="button" aria-label="Закрыть описание" hidden></button>
+    </div>
+    <article class="item-detail" aria-labelledby="item-title" hidden>
+      <button type="button" class="detail-close" aria-label="Закрыть описание">×</button>
+      <h3 id="item-title"></h3>
+      <div class="item-copy archive-copy"></div>
+      <div class="obtain"></div>
+    </article>
+  </div>
+</section>
 <div id="rules" class="panel" role="tabpanel" aria-labelledby="tab-rules" tabindex="0" hidden><p class="eyebrow">БЕРЕЖЁМ МИР, УВАЖАЕМ ДРУГ ДРУГА</p><div class="rules-heading"><h2>Правила сервера</h2><button type="button" class="rules-toggle" id="rules-toggle">Развернуть все главы</button></div>
 <div class="rules-layout"><nav class="rules-nav" aria-label="Оглавление правил"><p>МОДИФИКАЦИИ</p><a href="#mod-rule-1" data-rule-link>1. Общие положения</a>
 <a href="#mod-rule-2" data-rule-link>2. Разрешённые модификации</a>
@@ -258,4 +279,4 @@
 <p>Создавайте, исследуйте, экспериментируйте и оставляйте после себя то, что будет радовать игроков не только сегодня, но и спустя годы.</p>
 <p>Добро пожаловать в звёздную ночь!</p></div></details></section></div></div></div>
 <div class="join"><span class="join-star">✦</span><div><h3>У каждой истории есть первая ночь.</h3><p>Пусть твоя начнётся в Starry Night.</p></div><button type="button" class="join-button" id="join">Скопировать адрес <span>↗</span></button></div>
-</section></main><footer><a class="brand" href="#"><span class="brand-star">✦</span> STARRY NIGHT</a><p>Независимый проект. Не связан с Mojang или Microsoft.</p><span>СОЗДАНО ДЛЯ ПРИКЛЮЧЕНИЙ</span></footer><div class="toast" role="status" aria-live="polite" id="toast"></div><script src="config.js"></script><script src="season-core.js"></script><script src="season.js"></script><script src="script.js?v=season-1"></script></body></html>
+</section></main><footer><a class="brand" href="#"><span class="brand-star">✦</span> STARRY NIGHT</a><p>Независимый проект. Не связан с Mojang или Microsoft.</p><span>СОЗДАНО ДЛЯ ПРИКЛЮЧЕНИЙ</span></footer><div class="toast" role="status" aria-live="polite" id="toast"></div><script src="config.js"></script><script src="season-core.js"></script><script src="season.js"></script><script src="script.js?v=season-1"></script><script src="content/seasons.js"></script><script src="archive.js"></script></body></html>

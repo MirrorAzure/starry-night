@@ -1,0 +1,578 @@
+.archive {
+  --lilac: #cbb2f5;
+  color: #d6d1df;
+}
+
+.archive [hidden] {
+  display: none;
+}
+
+.archive-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.archive-header h2 {
+  margin: 0;
+  color: var(--lilac);
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.season-step,
+.detail-close {
+  border: 0;
+  background: transparent;
+  color: var(--lilac);
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.season-step {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.season-step:disabled {
+  color: #575367;
+  cursor: default;
+}
+
+#archive-intro {
+  max-width: 42rem;
+  margin: 1rem auto 2rem;
+  text-align: center;
+  color: #b0aabb;
+  font-size: 1.13rem;
+}
+
+.archive-copy a {
+  color: var(--lilac);
+  text-decoration: underline;
+}
+
+.archive-copy img {
+  max-width: 100%;
+  height: auto;
+}
+
+.archive-copy blockquote {
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid #b397da;
+  color: var(--lilac);
+}
+
+/* Витрина сезонных предметов */
+
+.collection {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0fr);
+  align-items: center;
+  transition: grid-template-columns .55s ease;
+}
+
+.collection.inspecting {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.display-case {
+  position: relative;
+  --radius: clamp(76px, 11vw, 138px);
+  --size: clamp(44px, 7vw, 80px);
+  min-height: calc(var(--radius) * 2 + var(--size) + 60px);
+}
+
+.orbit,
+.orbit-arm,
+.orbit-upright {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.orbit-arm {
+  --distance: calc(var(--radius) * var(--ring) / var(--rings));
+  transform:
+    rotate(var(--angle))
+    translateX(var(--distance))
+    rotate(calc(0deg - var(--angle)));
+  animation: orbit-item 32s linear infinite;
+}
+
+@keyframes orbit-item {
+  to {
+    transform:
+      rotate(calc(var(--angle) + 1turn))
+      translateX(var(--distance))
+      rotate(calc(-1turn - var(--angle)));
+  }
+}
+
+.artifact,
+.chosen {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.artifact img,
+.chosen img,
+.game-slot img {
+  image-rendering: pixelated;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.artifact img {
+  transition: scale .2s;
+}
+
+.artifact:is(:hover, :focus-visible) img {
+  scale: 1.12;
+  filter: drop-shadow(0 0 5px #b3a5c780);
+}
+
+.artifact-name {
+  position: absolute;
+  top: 108%;
+  background: #20192d;
+  border: 1px solid #79628e;
+  color: #f2e9ff;
+  padding: 2px 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.artifact:is(:hover, :focus-visible) .artifact-name {
+  opacity: 1;
+}
+
+.chosen {
+  top: 50%;
+  left: 50%;
+  width: calc(var(--size) * 1.25);
+  height: calc(var(--size) * 1.25);
+  filter: drop-shadow(0 0 8px #cdc2e553);
+}
+
+.chosen img {
+  animation: select-item .24s ease-out;
+}
+
+@keyframes select-item {
+  from {
+    transform: scale(.8);
+  }
+}
+
+/* Карточка выбранного предмета */
+
+.item-detail {
+  position: relative;
+  min-width: 0;
+  padding: 1.2rem;
+  animation: archive-reveal .5s ease both;
+  overflow-wrap: anywhere;
+}
+
+@keyframes archive-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.item-detail h3 {
+  margin-right: 2rem;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  color: var(--lilac);
+}
+
+.detail-close {
+  position: absolute;
+  right: .4rem;
+  top: .9rem;
+  font-size: 1.6rem;
+}
+
+.item-copy,
+.obtain {
+  font-size: 1rem;
+}
+
+/* Общие стили игровых интерфейсов */
+
+@font-face {
+  font-family: InventoryPixel;
+  src: url('assets/seasons/inventory.ttf') format('truetype');
+  font-display: swap;
+}
+
+.game-board {
+  margin: 1rem 0 0;
+  padding: 12px;
+  background: #c6c6c6;
+  border: 4px solid;
+  border-color: #fff #555 #555 #fff;
+  box-shadow: 3px 3px #080a10;
+  color: #292929;
+}
+
+.game-board h4 {
+  margin: 0 0 .6rem;
+  font: normal 1.25rem InventoryPixel, monospace;
+}
+
+.game-slot {
+  position: relative;
+  display: block;
+  width: var(--cell);
+  height: var(--cell);
+  padding: 3px;
+  background: #898989;
+  border: 2px solid;
+  border-color: #373737 white white #373737;
+}
+
+.game-slot.result {
+  width: calc(var(--cell) * 1.14);
+  height: calc(var(--cell) * 1.14);
+}
+
+.stack {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: white;
+  text-shadow: 2px 2px #3f3f3f;
+  font: normal 20px/1 InventoryPixel, monospace;
+}
+
+.game-slot[data-name]:is(:hover, :focus-visible)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #ffffff63;
+  pointer-events: none;
+}
+
+.game-slot[data-name]:is(:hover, :focus-visible)::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(170px, 48vw);
+  padding: 4px 7px;
+  color: #fff;
+  background: #17091dea;
+  border: 2px solid #32115d;
+  box-shadow: 0 0 0 2px #0d0411;
+  text-shadow: 1px 1px #424;
+  pointer-events: none;
+  font: 1rem/1.2 InventoryPixel, monospace;
+}
+
+.game-slot:is(:hover, :focus-visible),
+.brew-bottle:focus-within,
+.brew-bottle:hover {
+  z-index: 3;
+}
+
+/* Верстак */
+
+.craft-diagram {
+  --cell: clamp(30px, 3vw, 42px);
+  display: grid;
+  grid-template-columns: auto auto auto;
+  justify-content: center;
+  align-items: center;
+  gap: .6rem;
+  padding: .3rem 0;
+}
+
+.craft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, var(--cell));
+}
+
+.craft-progress {
+  width: 30px;
+  height: 19px;
+  background: #898989;
+  clip-path: polygon(
+    0 32%, 60% 32%, 60% 0, 100% 50%,
+    60% 100%, 60% 68%, 0 68%
+  );
+}
+
+.craft-progress::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: white;
+  transform-origin: left;
+  animation: craft-fill 3s steps(10) infinite;
+}
+
+@keyframes craft-fill {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Зельеварка */
+
+.brew-diagram {
+  --brew-cycle: 5s;
+  position: relative;
+  width: min(100%, 415px);
+  margin: 0 auto;
+  aspect-ratio: 166 / 64;
+  background: url('assets/seasons/brew-panel.png') center / 100% 100%;
+  image-rendering: pixelated;
+}
+
+.brew-diagram .game-slot,
+.brew-bottle {
+  position: absolute;
+  width: 9.63855%;
+  height: 25%;
+  border: 0;
+  padding: 0;
+  background: #8b8b8b;
+}
+
+.brew-diagram .fuel {
+  left: 7.2289%;
+  top: 6.25%;
+}
+
+.brew-diagram .ingredient {
+  left: 44.5783%;
+  top: 6.25%;
+}
+
+.brew-bottle.left {
+  left: 30.7229%;
+  top: 59.375%;
+}
+
+.brew-bottle.middle {
+  left: 44.5783%;
+  top: 70.3125%;
+}
+
+.brew-bottle.right {
+  left: 58.4337%;
+  top: 59.375%;
+}
+
+.brew-bottle .game-slot {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.brew-bottle .water {
+  animation: brew-water var(--brew-cycle) step-end infinite;
+}
+
+.brew-bottle .brewed {
+  visibility: hidden;
+  animation: brew-result var(--brew-cycle) step-end infinite;
+}
+
+@keyframes brew-water {
+  70% { visibility: hidden; }
+}
+
+@keyframes brew-result {
+  70% { visibility: visible; }
+}
+
+.brew-bubbles,
+.brew-progress,
+.brew-heat {
+  position: absolute;
+  pointer-events: none;
+  background-size: 100% 100%;
+}
+
+.brew-bubbles {
+  left: calc(100% * 58 / 166);
+  top: calc(100% / 64);
+  width: calc(100% * 12 / 166);
+  height: calc(100% * 29 / 64);
+  background-image: url('assets/seasons/bubbles.png');
+  animation:
+    rise 1s steps(7) infinite,
+    brew-water var(--brew-cycle) step-end infinite;
+}
+
+.brew-progress {
+  left: calc(100% * 92 / 166);
+  top: calc(100% * 3 / 64);
+  width: calc(100% * 9 / 166);
+  height: calc(100% * 28 / 64);
+  background-image: url('assets/seasons/brew_progress.png');
+  animation:
+    drain var(--brew-cycle) linear infinite,
+    brew-water var(--brew-cycle) step-end infinite;
+}
+
+.brew-heat {
+  left: calc(100% * 55 / 166);
+  top: calc(100% * 31 / 64);
+  width: calc(100% * 18 / 166);
+  height: calc(100% * 4 / 64);
+  background-image: url('assets/seasons/fuel_length.png');
+}
+
+@keyframes rise {
+  from { clip-path: inset(100% 0 0); }
+  to   { clip-path: inset(0); }
+}
+
+@keyframes drain {
+  0%        { clip-path: inset(0 0 100%); }
+  70%, 100% { clip-path: inset(0); }
+}
+
+@media (max-width: 700px) {
+  .collection,
+  .collection.inspecting {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .item-detail {
+    padding: 1rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive *,
+  .archive *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .brew-bottle.middle .brewed {
+    visibility: visible;
+  }
+
+  .brew-bottle.middle .water,
+  .brew-progress,
+  .brew-bubbles {
+    visibility: hidden;
+  }
+}
+
+.brew-diagram {
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABdYAAABACAMAAAAgVdUAAAAAM1BMVEX/////+H7/8y3Gxsb/wQDYria5kxyLi4uzaxmobRu/WgCxWxCbVgeuPAA3NzeVMwAAAACdj+hwAAAEb0lEQVR42u3dDVfaMBQG4Ejdgm7G/f9fOwELtXzTQJLy3LPDNkfZwxvPbZPWEjqllFIzqiACpZTS1vtKTbxHSkpKygq6bSzQ1tO4ziFSDBO2vnUAKSkpKdtThjDo63dV/mjrcVRh+tb5M6WkpKRsUhkfpJzW1s+/yRRD8TApKSkpyyvjo5QZ2npqYsgpKSnnrfw+GJZlhrbeQ+oOk5KSct7KfulaljmO1kMbe3JKSsp5K6Mss7V1626UlJTllVGWedp6amLIKSkpb1UOL8qTZRvKaW19iKg3TEpKyluVw4utZdmIcuLRemjjeIOSknLWR+tGPGNbtzpISTlvZZRlc8oc162nFsKkpKzyuogWLsoz4o0pT7b11brasPaFm61C0TApKQ+sG7SRZfheujbilI9q63F0M5oxdG0oHiYl5fgI+KtVtpFl8bbu+3KOyqsWYb6gcX/rUNlPoFFSxoayjEacskxb7ycVJ24YXEGYlJTrig1lGY04ZZm2HvpJRTq0+F9LmE0rQ4iypKSkzNzWYwiH1/y/dSH8C6PjoNCfCFhtvaINHu4U5jyV2zXWJrLcfNGIU1JWqbzspmMbdIrdIeZWsv777qG7T5jzVH639Tay3P7goRGnpKxQeeHFtZtPZdpfOPjxGoXDbF0ZG8oyGnFKymqVl93IuJ9UpJOfsVo4zMaVsaEsoxGnpKxXOWURZv1Pg9MAdU59um7vdkWVKtvIkpKSsnLlpEWYzencUEmYx5UhDPp6tco2sqSkpKxdOXER5gzz663FlFLpqc+Ztl6Jso0sKSkpa1dOXIQ5t/e5+r5md5n6nDtar0PZRpaUlJS1KycuwnTDG9ocmlTEGqY+Z9fWq1F2lJSUlGUXYca7oj1m98gsjytjbEHZRpaUlJR1K69ahEmDScXoZmXpGPNxRUlJSUl53SJMN5hUpOWf5dvbcvn18Lb6w1sqHiYlJSUl5fWLMH19vi5eF4vX18XLYrF4eXlZLEPpMCkpKSkpr16E2c4hPn79/r36tf5t9fg31DP1oaSkpHxe5YWv1i8H7bZ7f/9Y1/u6Pj5D+akPJSUlJeXtJ14P3JOyeJiUlJSUlDlfrcIwKSkpKZ9NecOrjS/VSafutnL82Y+YBlFSUlI+nfKWtn7ss54OM899juv9doWUlJSUT6jM0dbjdscyYO72NpWESUlJSfkUyixtfWjomSeeUihMSkpKymdQauuUlJSU2vr4Px5et7NmDr5UTZiUlJSUT6HMecp0dx7g4mcXOFFBSUlJOWtlvra+W/L/cWVOZWFSUlJSzlyZsa1f9eViYVJSUlLOW6mtU1JSUmrrwqSkpKTU1g05JSUlpbZuyCkpKSm1dUpKSkptXZiUlJSU2rowKSkpKbV1Q05JSUlZWVuP4cAHOB31HHn23YuSkpLyOZX53lqpnSElJSUlpbZOSUlJqa0Lk5KSklJbN+SUlJSU2rohp6SkpNTWKSkpKSnztvVS1w9RUlJSUt6lrSullKqgtHWllJpV/QeQka9GiP05LwAAAABJRU5ErkJggg==");
+  background-size: 900% 100%;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  animation: brew-frames var(--brew-cycle, 5s) step-end infinite;
+}
+
+
+.brew-diagram .brew-heat,
+.brew-diagram .brew-bubbles {
+  display: none;
+}
+
+@keyframes brew-frames {
+  0%         { background-position-x: 12.5%; }
+  8.75%      { background-position-x: 25%; }
+  17.5%      { background-position-x: 37.5%; }
+  26.25%     { background-position-x: 50%; }
+  35%        { background-position-x: 62.5%; }
+  43.75%     { background-position-x: 75%; }
+  52.5%      { background-position-x: 87.5%; }
+  61.25%     { background-position-x: 100%; }
+  70%, 100%  { background-position-x: 0%; }
+}
+
+.brew-diagram {
+  animation: none;
+  background-position: 0 0;
+}
+
+.brew-diagram .brew-bubbles {
+  display: block;
+  left: calc(100% * 58 / 166);
+  top: calc(100% / 64);
+  width: calc(100% * 12 / 166);
+  height: calc(100% * 29 / 64);
+  background: url('assets/seasons/bubbles.png') center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+
+  animation:
+    brew-bubbles-fill 700ms step-end infinite,
+    brew-water var(--brew-cycle, 5s) step-end infinite;
+}
+
+@keyframes brew-bubbles-fill {
+  0% {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+  }
+
+  10% {
+    opacity: 1;
+    clip-path: inset(79.310345% 0 0 0);
+  }
+
+  20% {
+    clip-path: polygon(
+      0 79.310345%, 58.333333% 79.310345%,
+      58.333333% 63.793103%, 100% 63.793103%,
+      100% 100%, 0 100%
+    );
+  }
+
+  30% {
+    clip-path: inset(62.068966% 0 0 0);
+  }
+
+  40% {
+    clip-path: polygon(
+      0 46.551724%, 54.166667% 46.551724%,
+      54.166667% 62.068966%, 100% 62.068966%,
+      100% 100%, 0 100%
+    );
+  }
+
+  50% {
+    clip-path: inset(44.827586% 0 0 0);
+  }
+
+  60% {
+    clip-path: inset(31.034483% 0 0 0);
+  }
+
+  70% {
+    clip-path: inset(17.241379% 0 0 0);
+  }
+
+  80%, 100% {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
