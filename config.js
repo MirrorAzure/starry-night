@@ -61,7 +61,7 @@ window.STARRY_CONFIG = {
     name: 'pelmeni_com',
     role: 'Администратор',
     view: 'full-body',
-    description: '',
+    description: 'Грандиозный художник и великий хранитель вайба. Миллиардер, плейбой, филантроп',
     isDemo: false
 },
 {
