@@ -64,8 +64,25 @@ window.STARRY_CONFIG = {
     description: 'Грандиозный художник и великий хранитель вайба. Миллиардер, плейбой, филантроп',
     isDemo: false
 },
+
+{
+    name: 'most_active_player',
+    role: 'Самый активный игрок',
+    view: 'full-body',
+    description: 'Здесь будет отображаться игрок, набравший наибольшее количество прожитых игровых дней за весь сезон',
+    isDemo: false
+},
+
 {
     name: 'avD_qq',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
+    name: 'balkon_jpg',
     role: 'Игрок',
     view: 'head',
     description: '',
