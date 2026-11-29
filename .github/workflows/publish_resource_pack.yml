@@ -1,0 +1,71 @@
+name: Публикация ресурспака для Starry Night
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - packs/VERSION
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить файлы и теги репозитория
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Собрать ресурспак и опубликовать релиз
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          version=$(cat packs/VERSION)
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::В packs/VERSION ожидается версия вида 1.0.0"
+            exit 1
+          fi
+
+          tag="packs-v${version}"
+          archive="starry_night_resources-${version}.zip"
+
+          # Опубликованный номер версии закреплён за одним коммитом.
+          if git rev-parse --verify --quiet "refs/tags/$tag" > /dev/null; then
+            if [[ "$(git rev-list -n 1 "$tag")" != "$GITHUB_SHA" ]]; then
+              echo "::error::Тег $tag уже занят другим коммитом. Увеличь версию."
+              exit 1
+            fi
+            if gh release view "$tag" > /dev/null 2>&1; then
+              echo "Релиз $tag уже создан."
+              exit 0
+            fi
+          fi
+
+          test -f packs/starry_night_datapack/pack.mcmeta
+          test -f packs/starry_night_resources/pack.mcmeta
+
+          git archive --format=zip --output="$archive" \
+            "${GITHUB_SHA}:packs/starry_night_resources"
+          sha1=$(sha1sum "$archive" | cut -d ' ' -f 1)
+
+          url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/download/${tag}/${archive}"
+          cat > "$RUNNER_TEMP/release-notes.md" <<EOF
+          Общая версия ресурс-пака и датапака Starry Night — ${version}.
+
+          Для server.properties:
+
+          \`\`\`properties
+          resource-pack=${url}
+          resource-pack-sha1=${sha1}
+          \`\`\`
+          EOF
+
+          gh release create "$tag" "$archive" \
+            --target "$GITHUB_SHA" \
+            --title "Starry Night · Паки ${version}" \
+            --notes-file "$RUNNER_TEMP/release-notes.md"

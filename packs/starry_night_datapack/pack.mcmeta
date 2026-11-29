@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Кастомные предметы для сервера Starry Night",
+    "min_format": [121, 0],
+    "max_format": [121, 0]
+  }
+}

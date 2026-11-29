@@ -1,0 +1,1 @@
+$give @s minecraft:totem_of_undying[item_model="starry_night:amber_crystal",!minecraft:death_protection,item_name={text:"Янтарный Кристалл",color:"#ffa348"},lore=[{text:"Вы чувствуете, как внутри кристалла теплится осколок забытого знания",italic:false,color:"#ffbe6f"},{text:"_____",italic:false,color:"#ffa348"},{text:"2026",italic:false,color:"#ffa348"}],rarity=epic] $(count)
