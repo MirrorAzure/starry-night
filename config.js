@@ -1,5 +1,5 @@
 window.STARRY_CONFIG = {
-  serverAddress: 'play.example.com',
+  serverAddress: 'starrynight.vanilla.house',
   addressIsExample: false,
   season: {
     enabled: true,
