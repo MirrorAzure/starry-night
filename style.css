@@ -30,3 +30,10 @@
 .member .member-description {
   white-space: pre-line;
 }
+
+/* Nested rules navigation. */
+.rules-tabs{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px}
+.rules-tabs [role="tab"]{font:inherit;font-size:16px;padding:12px 18px;border:1px solid #ad90cf55;background:#191a29;color:#c5b9d1;cursor:pointer}
+.rules-tabs [aria-selected="true"]{background:#30253e;border-color:#c3a0e3;color:#f0e7fa}
+.rules-tabs [role="tab"]:focus-visible{outline:2px solid #d6bbf8;outline-offset:4px}
+#rules [role="tabpanel"][hidden]{display:none}

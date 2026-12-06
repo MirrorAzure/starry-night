@@ -15,9 +15,27 @@ async function copyAddress() {
 }
 document.querySelector('#copy').addEventListener('click', copyAddress);
 document.querySelector('#join').addEventListener('click', copyAddress);
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-function selectTab(tab) { tabs.forEach(t => { const selected = t === tab; t.setAttribute('aria-selected', selected); t.tabIndex = selected ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !selected; }); }
-tabs.forEach((tab, index) => { tab.addEventListener('click', () => selectTab(tab)); tab.addEventListener('keydown', event => { let next; if (event.key === 'ArrowRight') next = (index + 1) % tabs.length; if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length; if (event.key === 'Home') next = 0; if (event.key === 'End') next = tabs.length - 1; if (next !== undefined) { event.preventDefault(); selectTab(tabs[next]); tabs[next].focus(); } }); });
+function selectTab(tab) {
+  tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]').forEach(t => {
+    const selected = t === tab;
+    t.setAttribute('aria-selected', selected); t.tabIndex = selected ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
+  });
+}
+document.querySelectorAll('[role="tablist"]').forEach(list => {
+ const tabs = [...list.querySelectorAll('[role="tab"]')];
+ tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', event => {
+   let next;
+   if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+   if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+   if (event.key === 'Home') next = 0;
+   if (event.key === 'End') next = tabs.length - 1;
+   if (next !== undefined) { event.preventDefault(); selectTab(tabs[next]); tabs[next].focus(); }
+  });
+ });
+});
 
 // Optional links and the roster are configured without changing page markup.
 function safeWebUrl(value) {
@@ -75,13 +93,19 @@ if (members.length) {
 }
 const chapters = [...document.querySelectorAll('.rule-chapter')];
 const expandRules = document.querySelector('#rules-toggle');
-function updateExpandLabel() { expandRules.textContent = chapters.every(chapter => chapter.open) ? 'Свернуть все главы' : 'Развернуть все главы'; }
-expandRules.addEventListener('click', () => { const open = !chapters.every(chapter => chapter.open); chapters.forEach(chapter => { chapter.open = open; }); updateExpandLabel(); });
+function activeChapters() { return chapters.filter(chapter => !chapter.closest('#mod-rules, #game-rules, #city-rules').hidden); }
+function updateExpandLabel() { expandRules.textContent = activeChapters().every(chapter => chapter.open) ? 'Свернуть все главы' : 'Развернуть все главы'; }
+expandRules.addEventListener('click', () => { const visible = activeChapters(); const open = !visible.every(chapter => chapter.open); visible.forEach(chapter => { chapter.open = open; }); updateExpandLabel(); });
 chapters.forEach(chapter => chapter.addEventListener('toggle', updateExpandLabel));
+document.querySelector('.rules-tabs').addEventListener('click', updateExpandLabel);
+document.querySelector('.rules-tabs').addEventListener('keydown', updateExpandLabel);
 function openRuleHash() {
   const chapter = chapters.find(item => '#' + item.id === location.hash);
   if (!chapter) return;
-  selectTab(document.querySelector('#tab-rules')); chapter.open = true;
+  selectTab(document.querySelector('#tab-rules'));
+  const panel = chapter.closest('#mod-rules, #game-rules, #city-rules');
+  selectTab(document.getElementById(panel.getAttribute('aria-labelledby')));
+  chapter.open = true; updateExpandLabel();
   requestAnimationFrame(() => { chapter.scrollIntoView({ block: 'start' }); chapter.querySelector('summary').focus({ preventScroll: true }); });
 }
 document.querySelectorAll('[data-rule-link]').forEach(link => link.addEventListener('click', () => {
