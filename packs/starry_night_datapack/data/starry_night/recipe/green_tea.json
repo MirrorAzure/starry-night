@@ -18,6 +18,23 @@
         "color": "#57e389",
         "italic": false
         },
+      "minecraft:lore": [
+        {
+          "text": "Согревает теплом тело и душу",
+          "color": "#b0fcbd",
+          "italic": false
+        },
+        {
+          "text": "_____",
+          "color": "#b0fcbd",
+          "italic": false
+        },
+        {
+          "text": "Сезон 1",
+          "color": "#b0fcbd",
+          "italic": false
+        }
+      ],
       "minecraft:food": {
         "nutrition": 0,
         "saturation": 0,

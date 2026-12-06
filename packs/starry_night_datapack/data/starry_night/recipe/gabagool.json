@@ -18,7 +18,17 @@
       "minecraft:lore": [
         {
           "text": "\"Gabagool? Over here!\"",
-          "color": "#77767b",
+          "color": "#f1bef7",
+          "italic": true
+        },
+        {
+          "text": "_____",
+          "color": "#f1bef7",
+          "italic": false
+        },
+        {
+          "text": "Сезон 1",
+          "color": "#f1bef7",
           "italic": false
         }
       ],
