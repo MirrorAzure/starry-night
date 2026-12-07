@@ -10,7 +10,7 @@ window.STARRY_ARCHIVE = {
     title: 'Сезон 1',
     description: '<p>Первая страница в истории Starry Night! Пройдёт несколько сезонов, и эти предметы будут стоить целое состояние! Не забудьте обзавестись парочкой!</p>',
 
-    mysteryCount: 3,
+    mysteryCount: 5,
     items: [
       {
       name: 'Зелёный чай',
