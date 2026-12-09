@@ -45,7 +45,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:music_disc_13",
+          "name": "minecraft:music_disc_11",
           "modifier": {
             "type": "minecraft:set_components",
             "components": {
@@ -65,7 +65,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:music_disc_13",
+          "name": "minecraft:music_disc_11",
           "modifier": {
             "type": "minecraft:set_components",
             "components": {
@@ -85,7 +85,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:music_disc_13",
+          "name": "minecraft:music_disc_11",
           "modifier": {
             "type": "minecraft:set_components",
             "components": {
@@ -105,7 +105,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:music_disc_13",
+          "name": "minecraft:music_disc_11",
           "modifier": {
             "type": "minecraft:set_components",
             "components": {
@@ -125,7 +125,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:music_disc_13",
+          "name": "minecraft:music_disc_11",
           "modifier": {
             "type": "minecraft:set_components",
             "components": {
