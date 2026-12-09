@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "starry_night:item/music_disc_skee_mask_routine"
+  }
+}

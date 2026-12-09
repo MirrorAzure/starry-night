@@ -1,0 +1,151 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 2,
+                "min": 0
+              }
+            },
+            {
+              "type": "minecraft:enchanted_count_increase",
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 1.0,
+                "min": 0.0
+              },
+              "enchantment": "minecraft:looting"
+            }
+          ],
+          "name": "minecraft:gunpowder"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "condition": {
+        "type": "minecraft:entity_properties",
+        "entity": "attacker",
+        "predicate": {
+          "minecraft:entity_type": "#minecraft:skeletons"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "expand": true,
+          "items": "#minecraft:creeper_drop_music_discs"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_13",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:item_model": "starry_night:music_disc_day_no_im_not_a_human",
+              "minecraft:jukebox_playable": "starry_night:day_no_im_not_a_human",
+              "minecraft:item_name": {
+                "text": "Пластинка «Day»",
+                "color": "#245d49"
+              },
+              "minecraft:lore": [
+                { "text": "Лучше всего слушать, когда вы одни дома", "color": "#58a388", "italic": false },
+                { "text": "_____", "color": "#58a388", "italic": false },
+                { "text": "Сезон 1", "color": "#58a388", "italic": false }
+              ]
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_13",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:item_model": "starry_night:music_disc_dr_robotnik_theme",
+              "minecraft:jukebox_playable": "starry_night:dr_robotnik_theme",
+              "minecraft:item_name": {
+                "text": "Жабстинка «Dr. Robotnik’s Theme»",
+                "color": "#dead4e"
+              },
+              "minecraft:lore": [
+                { "text": "Эта пластинка почему-то постоянно квакает", "color": "#f9d68e", "italic": false },
+                { "text": "_____", "color": "#f9d68e", "italic": false },
+                { "text": "Сезон 1", "color": "#f9d68e", "italic": false }
+              ]
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_13",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:item_model": "starry_night:music_disc_hollow_knight_greenpath",
+              "minecraft:jukebox_playable": "starry_night:hollow_knight_greenpath",
+              "minecraft:item_name": {
+                "text": "Пластинка «Зелёная тропа»",
+                "color": "#278374"
+              },
+              "minecraft:lore": [
+                { "text": "Пахнет травой и жуками", "color": "#7ea184", "italic": false },
+                { "text": "_____", "color": "#7ea184", "italic": false },
+                { "text": "Сезон 1", "color": "#7ea184", "italic": false }
+              ]
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_13",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:item_model": "starry_night:music_disc_scizzie_aquatic_ambience",
+              "minecraft:jukebox_playable": "starry_night:scizzie_aquatic_ambience",
+              "minecraft:item_name": {
+                "text": "Пластинка «Aquatic Ambience»",
+                "color": "#68d9eb"
+              },
+              "minecraft:lore": [
+                { "text": "Если приложить ухо, вы услышите шум моря", "color": "#bafcf6", "italic": false },
+                { "text": "_____", "color": "#bafcf6", "italic": false },
+                { "text": "Сезон 1", "color": "#bafcf6", "italic": false }
+              ]
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_13",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:item_model": "starry_night:music_disc_skee_mask_routine",
+              "minecraft:jukebox_playable": "starry_night:skee_mask_routine",
+              "minecraft:item_name": {
+                "text": "Пластинка «Routine»",
+                "color": "#0d6d80"
+              },
+              "minecraft:lore": [
+                { "text": "В этой пластинке циркулирует неостановимая сила", "color": "#1b9c95", "italic": false },
+                { "text": "_____", "color": "#1b9c95", "italic": false },
+                { "text": "Сезон 1", "color": "#1b9c95", "italic": false }
+              ]
+            }
+          }
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "minecraft:entities/creeper"
+}
