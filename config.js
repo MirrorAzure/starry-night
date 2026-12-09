@@ -194,6 +194,14 @@ window.STARRY_CONFIG = {
 },
 
 {
+    name: 'Huskar228',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
     name: 'kimtsuntsun',
     role: 'Игрок',
     view: 'head',
