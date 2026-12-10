@@ -98,7 +98,7 @@ window.STARRY_CONFIG = {
 },
 
 {
-    name: 'BreadOrCat',
+    name: 'Bread_Or_Cat',
     role: 'Игрок',
     view: 'head',
     description: '',
