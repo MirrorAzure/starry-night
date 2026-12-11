@@ -330,6 +330,14 @@ window.STARRY_CONFIG = {
 },
 
 {
+    name: 'Vitaly_The_Seal',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
     name: 'xbot_random',
     role: 'Игрок',
     view: 'head',
