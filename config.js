@@ -114,7 +114,7 @@ window.STARRY_CONFIG = {
 },
 
 {
-    name: 'COOKIEpon',
+    name: 'COOKIESpon',
     role: 'Игрок',
     view: 'head',
     description: '',
