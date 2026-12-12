@@ -114,3 +114,40 @@ document.querySelectorAll('[data-rule-link]').forEach(link => link.addEventListe
 }));
 window.addEventListener('hashchange', openRuleHash);
 openRuleHash();
+
+function renderFaq(items) {
+  const panel = document.getElementById('faq');
+  if (!panel || !Array.isArray(items)) return;
+  const rows = document.createDocumentFragment();
+  for (const item of items) {
+    if (typeof item?.question !== 'string' || typeof item.answer !== 'string') continue;
+    if (!item.question.trim() || !item.answer.trim()) continue;
+    const row = document.createElement('details');
+    const question = document.createElement('summary');
+    const answer = document.createElement('p');
+    question.textContent = item.question.trim();
+    answer.innerHTML = item.answer.trim();
+    row.append(question, answer);
+    rows.append(row);
+  }
+  if (rows.childElementCount) panel.replaceChildren(rows);
+}
+renderFaq(window.STARRY_FAQ);
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+
+  const id = link.getAttribute('href').slice(1);
+  const tab = document.getElementById(`tab-${id}`);
+
+  if (!tab || !tab.closest('.tabs')) return;
+
+  event.preventDefault();
+  selectTab(tab);
+  tab.focus({ preventScroll: true });
+
+  document.getElementById('explore').scrollIntoView({
+    behavior: 'smooth'
+  });
+});
