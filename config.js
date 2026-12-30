@@ -234,6 +234,14 @@ window.STARRY_CONFIG = {
 },
 
 {
+    name: 'Kroimen',
+    role: 'Игрок',
+    view: 'head',
+    description: '',
+    isDemo: false
+},
+
+{
     name: 'Ksemsha',
     role: 'Игрок',
     view: 'head',
